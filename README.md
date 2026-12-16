@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GitHub Radar · 每日热门开源发现与本地全站检索
 
-## Getting Started
+一个清爽的本地优先（Local-First）GitHub 热门项目每日雷达与全站检索工具。
 
-First, run the development server:
+## 核心特性
+
+- **每日首次自动增量同步**：每天仅在首次打开网页时于后台自动同步一次（抓取近 7 天飙升新星、近 30 天热门项目以及全站各领域高星库），已存在的项目只更新 Star / Fork 变化，不重复翻译。
+- **本地高速检索（毫秒级响应）**：所有项目与中文简介永久缓存在本地 SQLite（`data/radar.db`），支持在「全站探索」中按中英文关键词、热门领域、编程语言、Star 数快速筛选与翻页，无等待、不触发限流。
+- **简短中文介绍 + 一键跳转**：自动为英文开源项目生成简短中文简介，卡片提供清晰的「跳转 GitHub」与「官网」链接。
+- **轻量个人管理**：支持每日简报按日期分组、收藏、标已读、忽略隐藏以及个人笔记。
+- **Windows 桌面一键启动**：内置 `launch-radar.vbs` / `start-radar.ps1` / `stop-radar.ps1` 静默启停脚本。
+
+## 快速开始
+
+### 环境要求
+
+- Node.js `>= 22.5`（使用内置 `node:sqlite`，无需额外安装数据库或 C++ 编译工具）
+
+### 安装与运行
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开浏览器访问 http://localhost:3000 即可使用。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+如需生产模式运行：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+### 可选配置
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 点击页面右上角齿轮图标，可填入一个无需勾选任何权限的 GitHub Personal Access Token（仅保存在本地 `data/radar.db` 中，不会上传），可将 GitHub 搜索额度从 10 次/分钟提升至 30 次/分钟。
